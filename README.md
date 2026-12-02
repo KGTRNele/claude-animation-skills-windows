@@ -37,7 +37,25 @@ See them moving: **[novitckii.com/resources/animation-styles](https://novitckii.
 
 ### Windows (experimental)
 
-Native PowerShell installation is available in this fork. See [Windows setup and prerequisites](docs/windows.md). No WSL is intended. Windows rendering and voice tests are still pending.
+Native PowerShell installation is available. Windows rendering and voice validation remain pending. Install Git, Node.js 22+, Python 3.12 and FFmpeg first; see [Windows setup](docs/windows.md).
+
+```powershell
+git clone https://github.com/KGTRNele/claude-animation-skills-windows.git
+cd claude-animation-skills-windows
+powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
+```
+
+Append `-Voice` for local narration and word timing models. Restart Claude Code and try `/graph`. The clone installer is the preferred experimental route; plugin installation is not yet validated.
+
+[Compatibility checks](https://github.com/KGTRNele/claude-animation-skills-windows/actions) | [Validation checklist](docs/testing.md)
+
+| Feature | Windows status |
+|---|---|
+| Installer and skill registration | Implemented, CI verification pending |
+| Eight quick animation skills | Shared execution updated, graph smoke test configured |
+| Full character engines | Ported, integration tests pending |
+| Voice and captions | Setup implemented, integration tests pending |
+| Plugin marketplace | Metadata updated, installation unverified |
 
 ### macOS / Linux
 

@@ -78,7 +78,7 @@ def prepare(template, spec, dur, work, three=False):
 
 
 def hyperframes(*args):
-    return subprocess.run([shutil.which('npx.cmd' if os.name == 'nt' else 'npx') or 'npx', '--yes', HYPERFRAMES, *map(str, args)], capture_output=True, text=True)
+    return subprocess.run([shutil.which('npx.cmd' if os.name == 'nt' else 'npx') or 'npx', '--yes', HYPERFRAMES, *map(str, args)], capture_output=True, encoding='utf-8', errors='replace')
 
 
 def render(work, out):
@@ -88,8 +88,8 @@ def render(work, out):
     print(f'rendering {out.name} ...', flush=True)
     r = hyperframes('render', work, '-o', out, '--fps', FPS, '-q', 'high')
     if r.returncode or not out.exists():
-        sys.exit(f'render failed:\n{r.stdout[-3000:]}\n{r.stderr[-3000:]}')
-    print('\n'.join(l.strip() for l in r.stdout.splitlines() if 'rendered in' in l))
+        sys.exit(f'render failed:\n{(r.stdout or '')[-3000:]}\n{(r.stderr or '')[-3000:]}')
+    print('\n'.join(l.strip() for l in (r.stdout or '').splitlines() if 'rendered in' in l))
 
 
 def snapshots(work, times, out_dir):
@@ -97,7 +97,7 @@ def snapshots(work, times, out_dir):
     r = hyperframes('snapshot', work, '--at', ','.join(f'{t:g}' for t in times))
     shots = sorted((work / 'snapshots').glob('frame-*.png'))
     if r.returncode or not shots:
-        sys.exit(f'snapshot failed:\n{r.stdout[-3000:]}\n{r.stderr[-3000:]}')
+        sys.exit(f'snapshot failed:\n{(r.stdout or '')[-3000:]}\n{(r.stderr or '')[-3000:]}')
     out_dir.mkdir(parents=True, exist_ok=True)
     for f in shots:
         shutil.copy(f, out_dir / f.name)

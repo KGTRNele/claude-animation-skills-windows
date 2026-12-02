@@ -5,6 +5,8 @@ description: Makes a 3D cartoon "what if" explainer short (9:16) entirely in cod
 
 # /zach-3d-films
 
+On native Windows, locate the real cloned repository and follow the sibling `zach-d-films/SKILL.md` Windows instructions instead of the Bash commands below.
+
 This is `/zach-d-films` under another name: the same engine, the same worked example (the armour short, where the arrow hits the plate and his jaw drops) and the same steps.
 
 1. Point at the real skill folder:

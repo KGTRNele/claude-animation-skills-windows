@@ -3,13 +3,15 @@
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const fs = require('fs');
+const { pathToFileURL } = require('url');
+const path = require('path');
 (async () => {
   const mode = process.argv[2];
   const browser = await chromium.launch({ ...(process.env.CHROME ? { executablePath: process.env.CHROME } : {}), args: ['--allow-file-access-from-files'] });
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   page.on('console', m => console.log('[page]', m.text()));
   page.on('pageerror', e => console.log('[err]', e.message));
-  await page.goto('file://' + process.cwd() + '/web/index.html');
+  await page.goto(pathToFileURL(path.resolve('web/index.html')).href);
   await page.evaluate(async () => { await document.fonts.load('700 40px Poppins'); await document.fonts.load('700 40px Lora'); await document.fonts.load('600 40px Lora'); });
   const total = await page.evaluate(() => window.TOTAL_FRAMES);
   if (mode === 'stills') {
@@ -33,7 +35,7 @@ const fs = require('fs');
         if (!ff.stdin.write(Buffer.from(d.split(',')[1], 'base64'))) await new Promise(r => ff.stdin.once('drain', r));
       }
       ff.stdin.end(); const code = await new Promise(r => ff.on('close', r));
-      if (code === 0) fs.renameSync(tmp, fin); else console.log('ffmpeg failed', id);
+      if (code === 0) fs.renameSync(tmp, fin); else throw new Error(`ffmpeg failed for shot ${id}: ${code}`);
       console.log('done shot', id, f1 - f0, 'frames');
     }
   } else {
@@ -45,7 +47,8 @@ const fs = require('fs');
       if (!ff.stdin.write(Buffer.from(d.split(',')[1], 'base64'))) await new Promise(r => ff.stdin.once('drain', r));
       if (f % 100 === 0) console.log(`frame ${f}/${total} ${((Date.now() - t0) / 1000).toFixed(0)}s`);
     }
-    ff.stdin.end(); await new Promise(r => ff.on('close', r));
+    ff.stdin.end(); const code = await new Promise(r => ff.on('close', r));
+    if (code !== 0) throw new Error(`ffmpeg failed: ${code}`);
   }
   await browser.close();
-})();
+})().catch(err => { console.error(err); process.exit(1); });

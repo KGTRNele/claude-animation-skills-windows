@@ -12,7 +12,7 @@ foreach ($cmd in @('node','npm.cmd','npx.cmd','python','ffmpeg','ffprobe')) {
     }
 }
 Invoke-Checked 'node' @('-e','if (+process.versions.node.split(".")[0] < 22) process.exit(1)')
-Invoke-Checked 'python' @('-c','import sys; sys.exit(0 if sys.version_info >= (3,9) else 1)')
+Invoke-Checked 'python' @('-c','import sys; sys.exit(0 if sys.version_info >= (3,12) else 1)')
 Push-Location $PSScriptRoot
 try {
     Invoke-Checked 'npm.cmd' @('ci','--no-audit','--no-fund')

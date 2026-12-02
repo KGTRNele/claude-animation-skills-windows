@@ -5,6 +5,10 @@ description: Makes a PS1/N64-era low-poly 3D animation for a reel, in the style 
 
 # /low-poly
 
+## Native Windows (experimental)
+On native Windows use PowerShell, not the Bash examples below. Resolve the actual skill folder in the cloned repository (not the junction), and set `$SKILL_DIR` to that full path; `$KIT = Join-Path (Split-Path (Split-Path $SKILL_DIR)) 'kit'`. Run `& (Join-Path $KIT 'setup.ps1')` if dependencies are missing. Replace `python3` with `python`, Bash variable assignments with PowerShell assignments, and quote all paths. For the build run `python (Join-Path $SKILL_DIR 'build.py') <spec-path>` with the actual path substituted; optional `--snap` is unchanged.
+
+
 ```
 ┌──────────────────────┐
 │  [ SHIBUYA ]         │  pixel-font station sign (your names)

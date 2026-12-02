@@ -1,0 +1,70 @@
+name: Cross-platform compatibility
+on:
+  push:
+    branches: [main, windows-qa]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m compileall -q kit skills
+      - run: python -m unittest discover -s tests -v
+      - run: node --check skills/stick-figure/engine/tools/render.js
+      - run: node --check skills/zach-d-films/engine/render.mjs
+      - if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          foreach ($file in @('install.ps1','kit/setup.ps1')) {
+            $tokens = $null
+            $errors = $null
+            [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD $file), [ref]$tokens, [ref]$errors) | Out-Null
+            if ($errors.Count) { $errors | Write-Output; exit 1 }
+          }
+  windows-render:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - shell: pwsh
+        run: |
+          choco install ffmpeg -y --no-progress
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          'C:\ProgramData\chocolatey\bin' | Out-File -FilePath $env:GITHUB_PATH -Append
+      - shell: pwsh
+        run: |
+          $env:CLAUDE_SKILLS_DIR = Join-Path $env:RUNNER_TEMP 'test skills'
+          .\install.ps1
+          if ((Get-ChildItem $env:CLAUDE_SKILLS_DIR -Directory).Count -ne 11) { throw 'Skill registration incomplete' }
+      - shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force 'test outputs' | Out-Null
+          '{"label":"Test","values":[1,2,4]}' | Set-Content -Encoding utf8 'test outputs/graph.json'
+          python skills/graph/build.py 'test outputs/graph.json'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if (!(Test-Path 'test outputs/graph.mp4') -or !(Test-Path 'test outputs/graph.sheet.jpg')) { throw 'Missing output' }
+          ffprobe -v error -show_entries stream=width,height,r_frame_rate -of json 'test outputs/graph.mp4'
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-graph-smoke
+          path: test outputs/

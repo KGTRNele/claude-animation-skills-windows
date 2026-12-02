@@ -1,6 +1,6 @@
 # Claude Animation Skills for Windows
 
-> **Development preview:** Native Windows support is under development on `windows-port`. The original macOS/Linux workflow is retained. Windows rendering and voice support are not yet verified.
+> **Development preview:** Native Windows support is experimental. The original macOS/Linux workflow is retained. Windows rendering and voice support are not yet verified.
 
 A community fork of [Artem Novitckii's Claude Animation Skills](https://github.com/artemnovitckii/claude-animation-skills), maintained by KGTRNele. Our goal is native Windows execution without WSL, while preserving upstream functionality.
 
@@ -34,6 +34,12 @@ See them moving: **[novitckii.com/resources/animation-skills](https://novitckii.
 See them moving: **[novitckii.com/resources/animation-styles](https://novitckii.com/resources/animation-styles/)**
 
 ## Install
+
+### Windows (experimental)
+
+Native PowerShell installation is available in this fork. See [Windows setup and prerequisites](docs/windows.md). No WSL is intended. Windows rendering and voice tests are still pending.
+
+### macOS / Linux
 
 You need macOS or Linux with **ffmpeg**, **Node.js 18+** and **Python 3.9+**.
 

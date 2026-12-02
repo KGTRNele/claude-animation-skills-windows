@@ -34,3 +34,26 @@ class Compatibility(unittest.TestCase):
             with patch.object(anim.os, 'link', side_effect=OSError):
                 anim.link(src, dst)
             self.assertEqual(dst.read_bytes(), b'abc')
+
+    def test_hyperframes_unicode_output(self):
+        import subprocess
+        original_run = subprocess.run
+        def emit_unicode(cmd, **kwargs):
+            return original_run([sys.executable, '-c',
+                "import sys; sys.stdout.buffer.write(bytes.fromhex('e29490ff')); sys.stderr.buffer.write(bytes.fromhex('e29490'))"], **kwargs)
+        with patch.object(anim.subprocess, 'run', side_effect=emit_unicode):
+            result = anim.hyperframes('--version')
+        self.assertEqual(result.returncode, 0)
+        self.assertEqual(result.stdout, '\u2510\ufffd')
+        self.assertEqual(result.stderr, '\u2510')
+
+    def test_render_handles_missing_log_output(self):
+        import subprocess
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp) / 'graph.mp4'
+            def fake_render(*args):
+                out.write_bytes(b'video')
+                return subprocess.CompletedProcess([], 0, None, None)
+            with patch.object(anim, 'hyperframes', side_effect=fake_render):
+                anim.render(Path(tmp), out)
+            self.assertTrue(out.exists())

@@ -1,13 +1,13 @@
 {
-  "name": "animation-skills",
-  "version": "1.1.0",
-  "description": "Eleven Claude Code skills that make animations for reels, no footage needed: low-poly, minecraft, zach-3d-films, kurzgesagt, dan-koe, zach-d-films, stick-figure, minimalistic-graphics, map-route, breakdown and graph. Rendered on your computer with HyperFrames, three.js and Playwright.",
+  "name": "animation-skills-windows",
+  "version": "0.1.0-alpha.1",
+  "description": "Windows-focused development fork of Artem Novitckii's eleven Claude Code animation skills. Native Windows compatibility is experimental.",
   "author": {
     "name": "Artem Novitckii",
     "url": "https://novitckii.com"
   },
-  "homepage": "https://novitckii.com/resources/animation-skills/",
-  "repository": "https://github.com/artemnovitckii/claude-animation-skills",
+  "homepage": "https://github.com/KGTRNele/claude-animation-skills-windows",
+  "repository": "https://github.com/KGTRNele/claude-animation-skills-windows",
   "license": "MIT",
   "keywords": [
     "animation",
@@ -18,6 +18,8 @@
     "motion-graphics",
     "reels",
     "three.js",
-    "voxel"
+    "voxel",
+    "windows",
+    "powershell"
   ]
 }

@@ -1,13 +1,13 @@
 {
-  "name": "claude-animation-skills",
+  "name": "claude-animation-skills-windows",
   "owner": {
-    "name": "Artem Novitckii",
-    "url": "https://novitckii.com"
+    "name": "KGTRNele",
+    "url": "https://github.com/KGTRNele"
   },
-  "description": "Artem Novitckii's animation skills for Claude Code.",
+  "description": "Windows-focused fork of Artem Novitckii's animation skills for Claude Code.",
   "plugins": [
     {
-      "name": "animation-skills",
+      "name": "animation-skills-windows",
       "source": "./",
       "description": "Eleven skills that make animations for reels with no footage: low-poly 3D, a Minecraft-style voxel build, a 3D cartoon explainer, Kurzgesagt-style flat space, Dan Koe-style line art, a stick-figure explainer, minimal steps, a 3D map route, a 3D exploded view and a line graph."
     }

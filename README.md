@@ -1,4 +1,8 @@
-# Claude animation skills
+# Claude Animation Skills for Windows
+
+> **Development preview:** Native Windows support is under development on `windows-port`. The original macOS/Linux workflow is retained. Windows rendering and voice support are not yet verified.
+
+A community fork of [Artem Novitckii's Claude Animation Skills](https://github.com/artemnovitckii/claude-animation-skills), maintained by KGTRNele. Our goal is native Windows execution without WSL, while preserving upstream functionality.
 
 Skills for Claude Code that make animations for reels, with no footage needed. You type `/map-route home to the gym, 2.8 km` and Claude writes the spec, renders the animation on your own computer and checks it against Instagram's safe area.
 
@@ -35,8 +39,8 @@ You need macOS or Linux with **ffmpeg**, **Node.js 18+** and **Python 3.9+**.
 
 ```bash
 brew install ffmpeg node        # if you don't have them
-git clone https://github.com/artemnovitckii/claude-animation-skills.git ~/claude-animation-skills
-cd ~/claude-animation-skills && ./install.sh
+git clone https://github.com/KGTRNele/claude-animation-skills-windows.git ~/claude-animation-skills-windows
+cd ~/claude-animation-skills-windows && ./install.sh
 ```
 
 `install.sh` links every skill into `~/.claude/skills/` (so they show up as `/graph`, `/map-route` and so on) and runs the one-time setup. The setup installs three.js and Playwright into `kit/node_modules`, fetches GSAP and warms up HyperFrames.
@@ -51,10 +55,10 @@ To update later, run `git pull && ./install.sh`.
 
 **It's also packaged as a Claude Code plugin.** Run these inside Claude Code:
 ```
-/plugin marketplace add artemnovitckii/claude-animation-skills
-/plugin install animation-skills@claude-animation-skills
+/plugin marketplace add KGTRNele/claude-animation-skills-windows
+/plugin install animation-skills-windows@claude-animation-skills-windows
 ```
-Plugin skills are namespaced (`/animation-skills:graph`). The git clone above is the route tested end to end.
+Plugin skills are namespaced (`/animation-skills-windows:graph`). The upstream git clone workflow was tested by the original author; this fork has not yet been independently validated.
 
 ## Use
 
@@ -100,4 +104,4 @@ To add a quick skill, copy a folder like `skills/graph`, change `template.html` 
 - The fonts are Inter, Inter Tight, Poppins, JetBrains Mono, Montserrat and Lora, all under the SIL Open Font License.
 - `/zach-d-films` is named after the style of short it makes. It isn't affiliated with Zack D. Films.
 
-Made by [Artem Novitckii](https://novitckii.com). MIT licensed.
+Originally made by [Artem Novitckii](https://novitckii.com). Windows fork maintained by [KGTRNele](https://github.com/KGTRNele). MIT licensed; original copyright retained.

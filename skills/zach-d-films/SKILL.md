@@ -5,6 +5,10 @@ description: Makes a 3D cartoon "what if" explainer short (9:16) in the style of
 
 # /zach-d-films
 
+## Native Windows (experimental)
+On native Windows use PowerShell, not the Bash examples below. Resolve the actual skill folder in the cloned repository (not the junction), and set `$SKILL_DIR` to that full path; `$KIT = Join-Path (Split-Path (Split-Path $SKILL_DIR)) 'kit'`. Run `& (Join-Path $KIT 'setup.ps1')` if dependencies are missing. Replace `python3` with `python`, Bash variable assignments with PowerShell assignments, and quote all paths. For voice setup run `& (Join-Path $KIT 'setup.ps1') -Voice`; `$PY = Join-Path $KIT '.venv/Scripts/python.exe'`. Copy engine into a new project using `Copy-Item -Recurse`; create a `node_modules` junction there using `New-Item -ItemType Junction -Path (Join-Path $project 'node_modules') -Target (Join-Path $KIT 'node_modules')`. Create the audio directory before recording. Use `$env:GL = 'swiftshader'` for software WebGL if required. Run the remaining node and ffmpeg commands from the project directory.
+
+
 ```
 ┌──────────────────────┐
 │      blue sky        │  procedural 3D people and props, soft shadows

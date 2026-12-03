@@ -1,6 +1,6 @@
 # Claude Animation Skills for Windows
 
-> **Development preview:** Native Windows support is experimental. The original macOS/Linux workflow is retained. Windows rendering and voice support are not yet verified.
+> **Development preview:** Native Windows support is experimental. The original macOS/Linux workflow is retained. One native Windows graph render has been reported successful; installer, other skills and voice remain unverified.
 
 A community fork of [Artem Novitckii's Claude Animation Skills](https://github.com/artemnovitckii/claude-animation-skills), maintained by KGTRNele. Our goal is native Windows execution without WSL, while preserving upstream functionality.
 
@@ -37,7 +37,7 @@ See them moving: **[novitckii.com/resources/animation-styles](https://novitckii.
 
 ### Windows (experimental)
 
-Native PowerShell installation is available. Windows rendering and voice validation remain pending. Install Git, Node.js 22+, Python 3.12 and FFmpeg first; see [Windows setup](docs/windows.md).
+Native PowerShell installation is available. A local Windows graph render succeeded; installer and other rendering/voice validation remain pending. Install Git, Node.js 22+, Python 3.12 and FFmpeg first; see [Windows setup](docs/windows.md).
 
 ```powershell
 git clone https://github.com/KGTRNele/claude-animation-skills-windows.git
@@ -52,7 +52,7 @@ Append `-Voice` for local narration and word timing models. Restart Claude Code 
 | Feature | Windows status |
 |---|---|
 | Installer and skill registration | Implemented, CI verification pending |
-| Eight quick animation skills | Shared execution updated, graph smoke test configured |
+| Eight quick animation skills | Graph passed locally; other seven pending |
 | Full character engines | Ported, integration tests pending |
 | Voice and captions | Setup implemented, integration tests pending |
 | Plugin marketplace | Metadata updated, installation unverified |

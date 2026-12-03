@@ -6,13 +6,17 @@ function Invoke-Checked {
     & $Exe @Arguments
     if ($LASTEXITCODE -ne 0) { throw "$Exe failed (exit $LASTEXITCODE)" }
 }
-foreach ($cmd in @('node','npm.cmd','npx.cmd','python','ffmpeg','ffprobe')) {
-    if (-not (Get-Command $cmd -ErrorAction SilentlyContinue)) {
-        throw "Missing $cmd. Install prerequisites in README, then reopen PowerShell."
-    }
+$missing = @()
+foreach ($cmd in @('node','npm.cmd','npx.cmd','ffmpeg','ffprobe')) {
+    if (-not (Get-Command $cmd -ErrorAction SilentlyContinue)) { $missing += $cmd }
 }
-Invoke-Checked 'node' @('-e','if (+process.versions.node.split(".")[0] < 22) process.exit(1)')
-Invoke-Checked 'python' @('-c','import sys; sys.exit(0 if sys.version_info >= (3,12) else 1)')
+$python = & (Join-Path $PSScriptRoot 'resolve-python.ps1')
+if (-not $python) { $missing += 'Python 3.12+ (real interpreter, not Microsoft Store alias)' }
+if ($missing.Count) { throw "Missing prerequisites: $($missing -join ', '). See docs/windows.md." }
+Invoke-Checked 'node' @('-e','if (parseInt(process.versions.node) < 22) process.exit(1)')
+Invoke-Checked 'ffmpeg' @('-version')
+Invoke-Checked 'ffprobe' @('-version')
+Write-Host "Using Python: $python"
 Push-Location $PSScriptRoot
 try {
     Invoke-Checked 'npm.cmd' @('ci','--no-audit','--no-fund')
@@ -23,7 +27,7 @@ try {
     }
     Invoke-Checked 'npx.cmd' @('--yes','hyperframes@0.8.34','--version')
     if ($Voice) {
-        if (-not (Test-Path '.venv/Scripts/python.exe')) { Invoke-Checked 'python' @('-m','venv','.venv') }
+        if (-not (Test-Path '.venv/Scripts/python.exe')) { Invoke-Checked $python @('-m','venv','.venv') }
         $py = Join-Path $PSScriptRoot '.venv/Scripts/python.exe'
         Invoke-Checked $py @('-m','pip','install','numpy','scipy','soundfile','kokoro-onnx','sherpa-onnx')
         New-Item -ItemType Directory -Force models | Out-Null
@@ -35,7 +39,7 @@ try {
         }
         if (-not (Get-ChildItem models -Directory -Filter 'sherpa-onnx-nemo-parakeet*' | Where-Object { Test-Path (Join-Path $_.FullName 'encoder.int8.onnx') })) {
             Invoke-WebRequest -UseBasicParsing -Uri 'https://github.com/k2-fsa/sherpa-onnx/releases/download/asr-models/sherpa-onnx-nemo-parakeet-tdt-0.6b-v2-int8.tar.bz2' -OutFile 'models/parakeet.tar.bz2'
-            Invoke-Checked $py @('-c','import tarfile; t=tarfile.open("models/parakeet.tar.bz2"); t.extractall("models", filter="data")')
+            Invoke-Checked $py @('-c','import tarfile; t=tarfile.open(''models/parakeet.tar.bz2''); t.extractall(''models'', filter=''data'')')
             Remove-Item 'models/parakeet.tar.bz2'
         }
     }

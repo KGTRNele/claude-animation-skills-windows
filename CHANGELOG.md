@@ -8,3 +8,6 @@
 
 - Add experimental PowerShell installer and dependency setup, Windows junction registration, and portable renderer paths.
 - Windows execution remains subject to native integration tests.
+
+- Maintainer-reported native Windows graph render succeeded using unmodified main rendering code at 48236b9.
+- Address PowerShell 5.1 native argument quoting and discover Python outside PATH; installer retest pending.

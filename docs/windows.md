@@ -9,7 +9,7 @@ Install prerequisites with winget (review prompts):
     winget install --id Python.Python.3.12 -e
     winget install --id Gyan.FFmpeg -e
 
-Reopen PowerShell. Verify node, python, ffmpeg and ffprobe are on PATH.
+Reopen PowerShell. Verify node, ffmpeg and ffprobe are on PATH. Python may be found through the py launcher even if the python command opens the Microsoft Store. Set PYTHON to the full executable path if automatic discovery fails.
 
     git clone https://github.com/KGTRNele/claude-animation-skills-windows.git
     cd claude-animation-skills-windows
@@ -19,6 +19,7 @@ Optional voice setup: append -Voice. The execution policy override is per proces
 
 For Windows use the original repository skill folder (resolve junctions) and Python instead of python3. For example:
 
-    python .\skills\graph\build.py .\example.graph.json
+    $python = & .\kit\resolve-python.ps1
+    & $python .\skills\graph\build.py .\example.graph.json
 
-The plugin marketplace route is experimental; use the clone installer first. Native Windows render and voice tests are pending.
+The plugin marketplace route is experimental; use the clone installer first. One native graph render was reported successful; installer, remaining renders and voice tests are pending. ZIP downloads are supported: extract the complete archive to a permanent folder, then open that folder in Claude Desktop Code (local session). Ask Claude to inspect prerequisites, run install.ps1, verify junction targets and run the tests. Git metadata is not required.

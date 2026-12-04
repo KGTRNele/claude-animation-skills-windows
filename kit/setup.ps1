@@ -1,5 +1,5 @@
 [CmdletBinding()]
-param([switch]$Voice)
+param([switch]$Voice, [switch]$Characters, [switch]$OptionalOnly)
 $ErrorActionPreference = 'Stop'
 function Invoke-Checked {
     param([string]$Exe, [string[]]$Arguments)
@@ -19,13 +19,17 @@ Invoke-Checked 'ffprobe' @('-version')
 Write-Host "Using Python: $python"
 Push-Location $PSScriptRoot
 try {
+    if (-not $OptionalOnly) {
     Invoke-Checked 'npm.cmd' @('ci','--no-audit','--no-fund')
-    Invoke-Checked 'npx.cmd' @('--yes','playwright','install','chromium')
     New-Item -ItemType Directory -Force vendor | Out-Null
     if (-not (Test-Path 'vendor/gsap.min.js')) {
         Invoke-WebRequest -UseBasicParsing -Uri 'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js' -OutFile 'vendor/gsap.min.js'
     }
     Invoke-Checked 'npx.cmd' @('--yes','hyperframes@0.8.34','--version')
+    }
+    if ($Characters) {
+        & (Join-Path $PSScriptRoot 'install-browser.ps1')
+    }
     if ($Voice) {
         if (-not (Test-Path '.venv/Scripts/python.exe')) { Invoke-Checked $python @('-m','venv','.venv') }
         $py = Join-Path $PSScriptRoot '.venv/Scripts/python.exe'

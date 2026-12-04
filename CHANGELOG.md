@@ -24,3 +24,5 @@
 - Record successful integrated Playwright 1.65.2 browser installation, timeout and exit-code checks, and graph/Minecraft regression renders. Document machine-specific full Chrome launch failure; default headless works.
 
 - Record successful visual-only character renders on native Windows: full stick-figure reel and partial zach-d-films reel. Document slow opening blur, full-range output pixel format and remaining audio/full-resolution tests.
+
+- Record successful native optional voice installation, Kokoro narration, Parakeet alignment and complete short narrated stick-figure render. Full-length and 3D narrated pipelines, alternative voice workflows and regression tests remain pending.

@@ -1,6 +1,6 @@
 # Claude Animation Skills for Windows
 
-> **Development preview:** Native Windows support is experimental. The original macOS/Linux workflow is retained. Native Windows graph and Minecraft renders have been reported successful; installer registration, remaining skills and voice remain unverified.
+> **Development preview:** Native Windows support is experimental. The original macOS/Linux workflow is retained. Native Windows graph and Minecraft renders have been reported successful; core installation and all 11 registrations passed locally; new-session discovery, remaining skills and voice remain unverified.
 
 A community fork of [Artem Novitckii's Claude Animation Skills](https://github.com/artemnovitckii/claude-animation-skills), maintained by KGTRNele. Our goal is native Windows execution without WSL, while preserving upstream functionality.
 
@@ -51,7 +51,7 @@ The default installer skips the separate Playwright browser download. Append `-C
 
 | Feature | Windows status |
 |---|---|
-| Installer and skill registration | Implemented, CI verification pending |
+| Installer and skill registration | Passed locally (11/11 junctions); fresh-session discovery pending |
 | Eight quick animation skills | Graph and Minecraft passed locally; other six pending |
 | Full character engines | Ported, integration tests pending |
 | Voice and captions | Setup implemented, integration tests pending |

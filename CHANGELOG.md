@@ -14,3 +14,5 @@
 
 - Record successful native Minecraft render and graph regression test.
 - Separate optional Playwright browser setup from core skill registration; native installer retest pending.
+
+- Core Windows installation and 11 skill junction registrations passed maintainer's local retest; fresh-session discovery and optional features remain pending.

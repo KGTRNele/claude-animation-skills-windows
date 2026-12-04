@@ -22,3 +22,5 @@
 - Pin Playwright and playwright-core 1.65.2 using the maintainer-supplied npm lockfile; align Unix Node.js minimum with Windows (22+). Integrated tests pending.
 
 - Record successful integrated Playwright 1.65.2 browser installation, timeout and exit-code checks, and graph/Minecraft regression renders. Document machine-specific full Chrome launch failure; default headless works.
+
+- Record successful visual-only character renders on native Windows: full stick-figure reel and partial zach-d-films reel. Document slow opening blur, full-range output pixel format and remaining audio/full-resolution tests.

@@ -11,3 +11,6 @@
 
 - Maintainer-reported native Windows graph render succeeded using unmodified main rendering code at 48236b9.
 - Address PowerShell 5.1 native argument quoting and discover Python outside PATH; installer retest pending.
+
+- Record successful native Minecraft render and graph regression test.
+- Separate optional Playwright browser setup from core skill registration; native installer retest pending.

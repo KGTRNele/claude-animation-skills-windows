@@ -27,7 +27,7 @@ jobs:
       - if: runner.os == 'Windows'
         shell: powershell
         run: |
-          foreach ($file in @('install.ps1','kit/setup.ps1','kit/resolve-python.ps1')) {
+          foreach ($file in @('install.ps1','kit/setup.ps1','kit/resolve-python.ps1','kit/install-browser.ps1')) {
             $tokens = $null
             $errors = $null
             [System.Management.Automation.Language.Parser]::ParseFile((Join-Path $PWD $file), [ref]$tokens, [ref]$errors) | Out-Null

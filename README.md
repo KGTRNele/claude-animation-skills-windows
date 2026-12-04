@@ -37,7 +37,7 @@ See them moving: **[novitckii.com/resources/animation-styles](https://novitckii.
 
 ### Windows (experimental)
 
-Native PowerShell installation is available. Local Windows graph and Minecraft renders succeeded; installer and other rendering/voice validation remain pending. Install Git, Node.js 22+, Python 3.12 and FFmpeg first; see [Windows setup](docs/windows.md).
+Native PowerShell installation is available. Local Windows graph and Minecraft renders and core installation succeeded; remaining rendering and voice validation are pending. Install Git, Node.js 22+, Python 3.12 and FFmpeg first; see [Windows setup](docs/windows.md).
 
 ```powershell
 git clone https://github.com/KGTRNele/claude-animation-skills-windows.git
@@ -53,13 +53,13 @@ The default installer skips the separate Playwright browser download. Append `-C
 |---|---|
 | Installer and skill registration | Passed locally (11/11 junctions); fresh-session discovery pending |
 | Eight quick animation skills | Graph and Minecraft passed locally; other six pending |
-| Full character engines | Ported, integration tests pending |
+| Full character engines | Playwright 1.65.2 passed isolated browser checks; full engine tests pending |
 | Voice and captions | Setup implemented, integration tests pending |
 | Plugin marketplace | Metadata updated, installation unverified |
 
 ### macOS / Linux
 
-You need macOS or Linux with **ffmpeg**, **Node.js 18+** and **Python 3.9+**.
+You need macOS or Linux with **ffmpeg**, **Node.js 22+** and **Python 3.9+**.
 
 ```bash
 brew install ffmpeg node        # if you don't have them

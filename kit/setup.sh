@@ -8,12 +8,13 @@ KIT="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 say() { printf '\033[1m%s\033[0m\n' "$*"; }
 
 command -v ffmpeg >/dev/null || { echo "ffmpeg is missing. Mac: brew install ffmpeg"; exit 1; }
-command -v npm >/dev/null || { echo "Node.js 18+ is missing. Mac: brew install node"; exit 1; }
+command -v npm >/dev/null || { echo "Node.js 22+ is missing. Mac: brew install node"; exit 1; }
+node -e 'if (parseInt(process.versions.node) < 22) process.exit(1)' || { echo "Node.js 22+ is needed"; exit 1; }
 PY=$(command -v python3) || { echo "python3 is missing"; exit 1; }
 "$PY" -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' || { echo "python 3.9+ is needed"; exit 1; }
 
 say "installing three.js and Playwright into kit/node_modules"
-(cd "$KIT" && npm install --silent --no-audit --no-fund)
+(cd "$KIT" && npm ci --silent --no-audit --no-fund)
 say "installing Playwright's Chromium (the /zach-d-films and /stick-figure engines render with it)"
 (cd "$KIT" && npx --yes playwright install chromium >/dev/null)
 

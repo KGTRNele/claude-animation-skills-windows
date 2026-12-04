@@ -18,3 +18,5 @@
 - Core Windows installation and 11 skill junction registrations passed maintainer's local retest; fresh-session discovery and optional features remain pending.
 
 - Retain browser installer process handle for Windows PowerShell 5.1 exit-code handling; record isolated Playwright upgrade validation. Dependency upgrade pending verified lockfile.
+
+- Pin Playwright and playwright-core 1.65.2 using the maintainer-supplied npm lockfile; align Unix Node.js minimum with Windows (22+). Integrated tests pending.

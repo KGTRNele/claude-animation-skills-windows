@@ -15,3 +15,7 @@ Maintainer-reported local Claude Code test on Windows 11 Pro, Windows PowerShell
 ## Checkpoints 3.2 and 3.3 (maintainer reports)
 
 On public main ebecbcd, Python discovery and all six unit tests passed; graph rendered in a path containing spaces. Core installer stalled on Playwright Chromium 1148 extraction on Node 26.14.0; cause unproven. No global registrations resulted. Minecraft then rendered with unchanged source: 1080x1920, H.264 High, 30 fps, 120 frames, 4 seconds, 138 seconds build time, no decode errors or black/frozen frames reported. HyperFrames 0.8.34 used its own headless Chrome 152, WebGL via ANGLE/D3D11 (AMD Radeon 780M reported). StaticGuard warned of missing window.__timelines registration; template frames nevertheless advanced correctly. Separate Playwright Chromium was not used. Core installer now separates optional character browser; retest pending.
+
+## Checkpoint 3.4 (2026-12-04, maintainer report)
+
+Public main cb6086f (PR #7), Windows PowerShell 5.1: standard installer completed in 11 seconds, exit 0; no Chromium download. All 11 junction targets and SKILL.md files verified, six unit tests passed, rebuilt node_modules matched backup. Fresh Claude Code session discovery not tested. Optional browser and voice remain unverified. CI on prior main ebecbcd completed successfully (https://github.com/KGTRNele/claude-animation-skills-windows/actions/runs/47229825836); CI for cb6086f was queued at review.

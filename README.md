@@ -53,7 +53,7 @@ The default installer skips the separate Playwright browser download. Append `-C
 |---|---|
 | Installer and skill registration | Passed locally (11/11 junctions); fresh-session discovery pending |
 | Eight quick animation skills | Graph and Minecraft passed locally; other six pending |
-| Full character engines | Playwright 1.65.2 integrated headless browser passed locally; full engine tests pending |
+| Full character engines | Both engines passed visual-only rendering (full stick-figure reel, partial 3D reel); audio and performance validation pending |
 | Voice and captions | Setup implemented, integration tests pending |
 | Plugin marketplace | Metadata updated, installation unverified |
 
@@ -122,6 +122,9 @@ To add a quick skill, copy a folder like `skills/graph`, change `template.html` 
 
 
 **Known Windows limitation:** One test machine reported a side-by-side assembly error launching full Chrome for Testing 159 from the Playwright cache. Default headless shell works; visible browser and full Chrome channel remain unverified. See [validation notes](docs/testing.md).
+
+
+**Character rendering performance:** The stick-figure example's opening blur shot was particularly slow in a native Windows test; full silent reel took 19.5 minutes. The 3D engine rendered an 8-second 720p slice in 463 seconds. These are machine-specific observations, not guaranteed render times. See [validation notes](docs/testing.md).
 
 ## Credits
 

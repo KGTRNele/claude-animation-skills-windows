@@ -53,7 +53,7 @@ The default installer skips the separate Playwright browser download. Append `-C
 |---|---|
 | Installer and skill registration | Passed locally (11/11 junctions); fresh-session discovery pending |
 | Eight quick animation skills | Graph and Minecraft passed locally; other six pending |
-| Full character engines | Playwright 1.65.2 passed isolated browser checks; full engine tests pending |
+| Full character engines | Playwright 1.65.2 integrated headless browser passed locally; full engine tests pending |
 | Voice and captions | Setup implemented, integration tests pending |
 | Plugin marketplace | Metadata updated, installation unverified |
 
@@ -119,6 +119,9 @@ kit/setup.sh                    one-time setup
 ```
 
 To add a quick skill, copy a folder like `skills/graph`, change `template.html` (read the spec from `const SPEC = __SPEC__`) and its `DEFAULTS` in `build.py`, then run `./install.sh` again.
+
+
+**Known Windows limitation:** One test machine reported a side-by-side assembly error launching full Chrome for Testing 159 from the Playwright cache. Default headless shell works; visible browser and full Chrome channel remain unverified. See [validation notes](docs/testing.md).
 
 ## Credits
 

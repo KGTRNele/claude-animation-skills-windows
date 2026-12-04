@@ -19,3 +19,7 @@ On public main ebecbcd, Python discovery and all six unit tests passed; graph re
 ## Checkpoint 3.4 (2026-12-04, maintainer report)
 
 Public main cb6086f (PR #7), Windows PowerShell 5.1: standard installer completed in 11 seconds, exit 0; no Chromium download. All 11 junction targets and SKILL.md files verified, six unit tests passed, rebuilt node_modules matched backup. Fresh Claude Code session discovery not tested. Optional browser and voice remain unverified. CI on prior main ebecbcd completed successfully (https://github.com/KGTRNele/claude-animation-skills-windows/actions/runs/47229825836); CI for cb6086f was queued at review.
+
+## Checkpoints 3.6 and 3.7 (maintainer reports)
+
+Playwright 1.49.1 browser extraction stalled on Node 26.14.0; timeout terminated the process tree. Isolated Playwright 1.65.2 completed browser installation in 66.2 seconds and passed launch, screenshot, WebGL and Three.js r169 tests. Default headless used software WebGL; D3D11/channel chromium used hardware acceleration on the test machine. PowerShell 5.1 exit-code handling required retaining the process handle. The candidate dependency upgrade is pending verified npm lockfile import; full character renders and voice remain untested.

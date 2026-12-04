@@ -23,3 +23,5 @@ For Windows use the original repository skill folder (resolve junctions) and Pyt
     & $python .\skills\graph\build.py .\example.graph.json
 
 The plugin marketplace route is experimental; use the clone installer first. Native graph and Minecraft renders were reported successful; installer, remaining renders and voice tests are pending. ZIP downloads are supported: extract the complete archive to a permanent folder, then open that folder in Claude Desktop Code (local session). Ask Claude to inspect prerequisites, run install.ps1, verify junction targets and run the tests. Git metadata is not required.
+
+Character browser: Playwright 1.65.2 is pinned. Its isolated installation on Node 26 succeeded; allow about 743 MB for browser components on the tested machine. Default headless WebGL may use software rendering. The integrated installer and full character engines still require retesting. Node.js 22+ remains the project baseline.

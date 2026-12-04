@@ -23,3 +23,5 @@ Public main cb6086f (PR #7), Windows PowerShell 5.1: standard installer complete
 ## Checkpoints 3.6 and 3.7 (maintainer reports)
 
 Playwright 1.49.1 browser extraction stalled on Node 26.14.0; timeout terminated the process tree. Isolated Playwright 1.65.2 completed browser installation in 66.2 seconds and passed launch, screenshot, WebGL and Three.js r169 tests. Default headless used software WebGL; D3D11/channel chromium used hardware acceleration on the test machine. PowerShell 5.1 exit-code handling required retaining the process handle. The candidate dependency upgrade is pending verified npm lockfile import; full character renders and voice remain untested.
+
+The maintainer supplied the npm-generated manifest and lockfile for Playwright 1.65.2; these are now incorporated. Integrated browser install, exit-code handling, core regression and both character engines remain to be validated after the dependency change.

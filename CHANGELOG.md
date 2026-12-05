@@ -26,3 +26,5 @@
 - Record successful visual-only character renders on native Windows: full stick-figure reel and partial zach-d-films reel. Document slow opening blur, full-range output pixel format and remaining audio/full-resolution tests.
 
 - Record successful native optional voice installation, Kokoro narration, Parakeet alignment and complete short narrated stick-figure render. Full-length and 3D narrated pipelines, alternative voice workflows and regression tests remain pending.
+
+- Record all eight quick skills passing native Windows video regression tests and verify zach-3d-films alias path. Document breakdown safe-area issue and remaining full narrated 3D and fresh-session discovery tests.

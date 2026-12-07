@@ -28,3 +28,5 @@
 - Record successful native optional voice installation, Kokoro narration, Parakeet alignment and complete short narrated stick-figure render. Full-length and 3D narrated pipelines, alternative voice workflows and regression tests remain pending.
 
 - Record all eight quick skills passing native Windows video regression tests and verify zach-3d-films alias path. Document breakdown safe-area issue and remaining full narrated 3D and fresh-session discovery tests.
+
+- Record complete short narrated 3D animation validation using the existing engine and documented 720p render/1080p upscale workflow. All ten distinct skills have video evidence on one native Windows machine; alias resolution verified separately.

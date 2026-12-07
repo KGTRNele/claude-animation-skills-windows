@@ -1,8 +1,16 @@
 # Claude Animation Skills for Windows
 
-> **Development preview:** Native Windows support is experimental. The original macOS/Linux workflow is retained. All eight quick skills have rendered successfully on one native Windows test machine; core installation and all 11 registrations passed locally; short narrated stick-figure pipeline passed locally; new-session discovery, fresh-session discovery, performance and advanced audio workflows remain unverified.
+> **Windows preview:** All ten distinct animation skills produced video on one native Windows 11 test machine, including short narrated 2D and 3D animations. All eleven registrations were verified, including the alias path. Fresh-session discovery and broader compatibility remain unverified.
 
-A community fork of [Artem Novitckii's Claude Animation Skills](https://github.com/artemnovitckii/claude-animation-skills), maintained by KGTRNele. Our goal is native Windows execution without WSL, while preserving upstream functionality.
+## Why this fork exists
+
+I came across [Artem Novitckii's Claude Animation Skills](https://github.com/artemnovitckii/claude-animation-skills) while exploring ways to make animation part of my own creative workflow. I wanted to use the skills on Windows without having to set up WSL.
+
+I didn't see a need to reinvent what was already built. I wanted to understand the system, identify what was stopping it from working on my machine and make the changes needed to get it running. In the process, I figured the work might be useful to someone else facing the same problem.
+
+The original skills, animation engines and examples are Artem's work. My contribution is the Windows port, installation process and compatibility testing. If you find this useful, please also check out [his original repository](https://github.com/artemnovitckii/claude-animation-skills) and [his website](https://novitckii.com).
+
+Anele Gabriel Chinembiri ([KGTRNele](https://github.com/KGTRNele)), Windows fork maintainer.
 
 Skills for Claude Code that make animations for reels, with no footage needed. You type `/map-route home to the gym, 2.8 km` and Claude writes the spec, renders the animation on your own computer and checks it against Instagram's safe area.
 
@@ -37,7 +45,7 @@ See them moving: **[novitckii.com/resources/animation-styles](https://novitckii.
 
 ### Windows (experimental)
 
-Native PowerShell installation is available. Local Windows graph and Minecraft renders and core installation succeeded; remaining rendering and voice validation are pending. Install Git, Node.js 22+, Python 3.12 and FFmpeg first; see [Windows setup](docs/windows.md).
+For Claude Desktop users, start with the [step-by-step Windows guide](docs/windows.md), including a copyable installation prompt. The tested workflow is local Claude Code on Windows, not ordinary Claude Chat. Install Node.js 22+, Python 3.12 and FFmpeg first; Git is optional for ZIP downloads.
 
 ```powershell
 git clone https://github.com/KGTRNele/claude-animation-skills-windows.git
@@ -86,7 +94,7 @@ Plugin skills are namespaced (`/animation-skills-windows:graph`). The upstream g
 
 ## Use
 
-Open Claude Code anywhere and ask:
+Open a local Claude Code workspace and try the following prompts. Fresh-session automatic skill discovery is still awaiting confirmation:
 
 ```
 /graph 0 to 100K followers in 9 months: 1.2K, 2.1K, 3.4K, 5K, 9K, 24K, 51K, 78K, 100K
@@ -101,7 +109,7 @@ Open Claude Code anywhere and ask:
 /dan-koe one choice, then the next
 ```
 
-**The quick ones** (`/graph`, `/minimalistic-graphics`, `/map-route`, `/breakdown`, `/dan-koe`, `/kurzgesagt`, `/low-poly`, `/minecraft`) work from a small JSON spec. Claude writes `name.graph.json`, runs the skill's `build.py`, and you get `name.graph.mp4` (1080x1920, 30 fps) plus `name.graph.sheet.jpg`, a contact sheet with Instagram's safe area marked. The 2D ones render in about 10 seconds, the 3D ones in about 1.5 minutes.
+**The quick ones** (`/graph`, `/minimalistic-graphics`, `/map-route`, `/breakdown`, `/dan-koe`, `/kurzgesagt`, `/low-poly`, `/minecraft`) work from a small JSON spec. Claude writes `name.graph.json`, runs the skill's `build.py`, and you get `name.graph.mp4` (1080x1920, 30 fps) plus `name.graph.sheet.jpg`, a contact sheet with Instagram's safe area marked. Render times depend on the machine and scene. On the Windows test machine, short 2D builds took roughly 14–22 seconds and short 3D builds roughly 115–138 seconds.
 
 **The two engines** (`/stick-figure`, `/zach-d-films`, also called `/zach-3d-films`) are full explainer reels. Claude copies the example project, writes the script with you, makes or takes the voiceover, times every caption to it, writes the shots in code, checks stills, and renders. Plan on a working session, not one command.
 
@@ -125,6 +133,10 @@ To add a quick skill, copy a folder like `skills/graph`, change `template.html` 
 
 
 **Character rendering performance:** The stick-figure example's opening blur shot was particularly slow in a native Windows test; full silent reel took 19.5 minutes. The 3D engine rendered an 8-second 720p slice in 463 seconds. These are machine-specific observations, not guaranteed render times. See [validation notes](docs/testing.md).
+
+## Preview status and support
+
+See [preview notes](docs/preview.md) for the complete limitations and release scope. If you have tried this on Windows, please report your results through [GitHub issues](https://github.com/KGTRNele/claude-animation-skills-windows/issues). Ordinary Claude Chat and cloud execution are not supported claims for this preview.
 
 ## Credits
 
